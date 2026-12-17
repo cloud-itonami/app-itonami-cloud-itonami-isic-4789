@@ -1,6 +1,6 @@
-export { ComplianceFlag } from './objects/ComplianceFlag.js';
-export { InventoryItem } from './objects/InventoryItem.js';
-export { SalesTransaction } from './objects/SalesTransaction.js';
-export { StallPlacement } from './objects/StallPlacement.js';
-export { SupplyOrder } from './objects/SupplyOrder.js';
-export { VendorProfile } from './objects/VendorProfile.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4789ConceptNode } from './objects/Isic4789ConceptNode.js';
+export { Isic4789CrosswalkEdge } from './objects/Isic4789CrosswalkEdge.js';
+export { Isic4789Receipt } from './objects/Isic4789Receipt.js';
+export { Isic4789SchemeEntry } from './objects/Isic4789SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

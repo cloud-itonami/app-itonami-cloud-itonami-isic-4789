@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { SalesTransaction } from './SalesTransaction.js';
+import type { Isic4789SchemeEntry } from './Isic4789SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InventoryItem {
+export namespace Isic4789Receipt {
   export type PropertyKeys =
-    | 'categoryLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'restockThreshold'
-    | 'skuCode'
-    | 'stockQuantity'
-    | 'unitPrice'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly salesTransaction: $SingleLinkAccessor<SalesTransaction>;
-    readonly supplyOrder: $SingleLinkAccessor<SupplyOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4789SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace InventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace InventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'RestockThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly restockThreshold: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkuCode'
+     *   display name: 'ReceiptId'
      */
-    readonly skuCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StockQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stockQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPrice'
+     *   display name: 'RootCid'
      */
-    readonly unitPrice: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace InventoryItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InventoryItem, InventoryItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4789Receipt, Isic4789Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InventoryItem.Props = keyof InventoryItem.Props,
-  > = $Osdk.Instance<InventoryItem, OPTIONS, K>;
+    K extends keyof Isic4789Receipt.Props = keyof Isic4789Receipt.Props,
+  > = $Osdk.Instance<Isic4789Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InventoryItem.Props = keyof InventoryItem.Props,
+    K extends keyof Isic4789Receipt.Props = keyof Isic4789Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InventoryItem extends $ObjectTypeDefinition {
+export interface Isic4789Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InventoryItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4789Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InventoryItem.ObjectSet;
-    props: InventoryItem.Props;
-    linksType: InventoryItem.Links;
-    strictProps: InventoryItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InventoryItem';
-    description: 'A merchandise SKU tracked in stall inventory for resale.';
-    displayName: 'Inventory Item';
+    objectSet: Isic4789Receipt.ObjectSet;
+    props: Isic4789Receipt.Props;
+    linksType: Isic4789Receipt.Links;
+    strictProps: Isic4789Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4789Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4789.';
+    displayName: 'ISIC-4789 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface InventoryItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      salesTransaction: $ObjectMetadata.Link<SalesTransaction, false>;
-      supplyOrder: $ObjectMetadata.Link<SupplyOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4789SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface InventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface InventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RestockThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      restockThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkuCode'
+       *   display name: 'ReceiptId'
        */
-      skuCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StockQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      stockQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPrice'
+       *   display name: 'RootCid'
        */
-      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface InventoryItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InventoryItem';
+    rid: 'ri.Isic4789Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InventoryItem = {
+export const Isic4789Receipt = {
   type: 'object',
-  apiName: 'InventoryItem',
+  apiName: 'Isic4789Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InventoryItem',
+    rid: 'ri.Isic4789Receipt',
   },
-} satisfies InventoryItem & { internalDoNotUseMetadata: { rid: string } } as InventoryItem;
+} satisfies Isic4789Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4789Receipt;
